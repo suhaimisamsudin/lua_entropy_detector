@@ -1,0 +1,11 @@
+run this in command line prompt to get the alert
+
+tshark -r covert_icmp.pcapng \
+  -X lua_script:icmp_entropy.lua \
+  -T fields \
+  -e frame.number -e icmp_entropy.val -e icmp_entropy.alert
+
+1
+2
+3       4.70043993
+4       5.58505487      CRITICAL: Encrypted data suspected inside ICMP payload!
