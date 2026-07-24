@@ -9,3 +9,12 @@ tshark -r covert_icmp.pcapng \
 2
 3       4.70043993
 4       5.58505487      CRITICAL: Encrypted data suspected inside ICMP payload!
+
+
+tshark -r dns_test.pcap \
+  -X lua_script:dns_entropy.lua \
+  -T fields \
+  -e frame.number -e dns_entropy.val -e dns_entropy.alert
+
+
+
